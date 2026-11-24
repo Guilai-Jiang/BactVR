@@ -1,0 +1,47 @@
+{% set version = "1.0.0" %}
+
+package:
+  name: bactvr
+  version: {{ version }}
+
+source:
+  path: ../../bactvr
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  entry_points:
+    - bactvr = bactvr.cli:main
+
+requirements:
+  host:
+    - python >=3.9
+    - pip
+    - setuptools
+  run:
+    - python >=3.9
+    - click
+    - diamond >=2.2
+    - ncbi-amrfinderplus >=3.11
+
+test:
+  imports:
+    - bactvr
+  commands:
+    - bactvr --version
+    - bactvr --help
+
+about:
+  home: https://github.com/Guilai-Jiang/BactVR
+  license: GPL-3.0-or-later
+  license_family: GPL3
+  license_file:
+    - LICENSE
+    - COPYING
+  summary: Virulence and resistance gene profiling for bacteria
+  dev_url: https://github.com/Guilai-Jiang/BactVR
+
+extra:
+  recipe-maintainers:
+    - Guilai-Jiang
